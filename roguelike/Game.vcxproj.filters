@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Sources">
@@ -66,9 +66,17 @@
     <ClInclude Include="OneHitBreakCommand.h">
       <Filter>Sources</Filter>
     </ClInclude>
-    <ClInclude Include="Bonuses.h" />
-    <ClInclude Include="GameObject.h" />
-    <ClInclude Include="physics.h" />
-    <ClInclude Include="Save.h" />
+    <ClInclude Include="Bonuses.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
+    <ClInclude Include="physics.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
+    <ClInclude Include="Save.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
