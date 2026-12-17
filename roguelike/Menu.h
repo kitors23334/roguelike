@@ -5,8 +5,6 @@
 #include "Constants.h"
 #include "GameObject.h"
 #include "Game.h"
-#include "physics.h"
-#include "Save.h"
 #include <vector>
 
 const std::vector<std::wstring> Menu = {
@@ -14,7 +12,11 @@ const std::vector<std::wstring> Menu = {
 	L"Start game",
 	L"EXIT"
 };
+const std::vector<std::wstring> MenuRestart = {
+L"Enter = choose, ↕ = up/down",
+L"Restart game",
+L"EXIT"
+};
 
-void NadoMenu_Start(GameState& state, Game& game, sf::RenderWindow& window);
-void NadoMenu_Restart(GameState& state, Game& game, sf::RenderWindow& window);
-void NadoMenu_death(GameState& state, Game& game, sf::RenderWindow& window);
+void NadoMenu_Start(Game& game, sf::RenderWindow& window);
+void NadoMenu_Restart(Game& game, sf::RenderWindow& window);

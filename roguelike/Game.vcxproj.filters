@@ -10,12 +10,6 @@
     <ClCompile Include="GameMain.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
-    <ClCompile Include="BlockHitCommand.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Platform.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
     <ClCompile Include="Math.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
@@ -28,29 +22,11 @@
     <ClCompile Include="Menu.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
-    <ClCompile Include="OneHitBreakCommand.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Bonuses.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
     <ClCompile Include="GameObject.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="physics.cpp">
-      <Filter>Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Save.cpp">
       <Filter>Sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Platform.h">
-      <Filter>Sources</Filter>
-    </ClInclude>
-    <ClInclude Include="BlockHitCommand.h">
-      <Filter>Sources</Filter>
-    </ClInclude>
     <ClInclude Include="Math.h">
       <Filter>Sources</Filter>
     </ClInclude>
@@ -63,12 +39,6 @@
     <ClInclude Include="Menu.h">
       <Filter>Sources</Filter>
     </ClInclude>
-    <ClInclude Include="OneHitBreakCommand.h">
-      <Filter>Sources</Filter>
-    </ClInclude>
-    <ClInclude Include="Bonuses.h" />
     <ClInclude Include="GameObject.h" />
-    <ClInclude Include="physics.h" />
-    <ClInclude Include="Save.h" />
   </ItemGroup>
 </Project>
