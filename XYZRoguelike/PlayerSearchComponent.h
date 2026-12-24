@@ -18,10 +18,12 @@ namespace XYZRoguelike
 		float GetSearchRadius() const;
 		void SetMoveSpeed(float speed);
 		float GetMoveSpeed() const;
+		void SetStoppingDistance(float distance);
 
 	private:
 		float searchRadius;
 		float moveSpeed;
+		float stoppingDistance = 40.f;
 		XYZEngine::GameObject* player = nullptr;
 	};
 }

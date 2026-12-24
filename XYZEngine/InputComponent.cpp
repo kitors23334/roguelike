@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "InputComponent.h"
+#include "Logger.h"
 
 namespace XYZEngine
 {
@@ -13,20 +14,32 @@ namespace XYZEngine
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 		{
 			verticalAxis += 1.0f;
+			if (!wasWPressed) LOG_INFO("Move forward");
+			wasWPressed = true;
 		}
+		else wasWPressed = false;
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 		{
 			verticalAxis -= 1.0f;
+			if (!wasSPressed) LOG_INFO("Move backward");
+			wasSPressed = true;
 		}
+		else wasSPressed = false;
 
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 		{
 			horizontalAxis += 1.0f;
+			if (!wasDPressed) LOG_INFO("Move right");
+			wasDPressed = true;
 		}
+		else wasDPressed = false;
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 		{
 			horizontalAxis -= 1.0f;
+			if (!wasAPressed) LOG_INFO("Move left");
+			wasAPressed = true;
 		}
+		else wasAPressed = false;
 	}
 	void InputComponent::Render()
 	{

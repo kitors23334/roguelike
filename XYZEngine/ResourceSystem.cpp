@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "ResourceSystem.h"
+#include "ResourceLoading.h"
 
 namespace XYZEngine
 {
@@ -22,11 +23,9 @@ namespace XYZEngine
 		}
 
 		sf::Texture* newTexture = new sf::Texture();
-		if (newTexture->loadFromFile(sourcePath))
-		{
-			newTexture->setSmooth(isSmooth);
-			textures.emplace(name, newTexture);
-		}
+		CheckResourceLoad(newTexture->loadFromFile(sourcePath), sourcePath);
+		newTexture->setSmooth(isSmooth);
+		textures.emplace(name, newTexture);
 	}
 	const sf::Texture* ResourceSystem::GetTextureShared(const std::string& name) const
 	{
@@ -53,9 +52,9 @@ namespace XYZEngine
 		}
 
 		sf::Texture textureMap;
-		if (textureMap.loadFromFile(sourcePath))
+		CheckResourceLoad(textureMap.loadFromFile(sourcePath), sourcePath);
 		{
-			auto textureMapElements = new std::vector<sf::Texture*>();
+			std::vector<sf::Texture*> textureMapElements;
 
 			auto textureSize = textureMap.getSize();
 			int loadedElements = 0;
@@ -75,16 +74,17 @@ namespace XYZEngine
 					}
 
 					sf::Texture* newTextureMapElement = new sf::Texture();
-					if (newTextureMapElement->loadFromFile(sourcePath, sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
+					if (!newTextureMapElement->loadFromFile(sourcePath, sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
 					{
-						newTextureMapElement->setSmooth(isSmooth);
-						textureMapElements->push_back(newTextureMapElement);
+						CheckResourceLoad(false, sourcePath);
 					}
+					newTextureMapElement->setSmooth(isSmooth);
+					textureMapElements.push_back(newTextureMapElement);
 					loadedElements++;
 				}
 			}
 
-			textureMaps.emplace(name, *textureMapElements);
+			textureMaps.emplace(name, std::move(textureMapElements));
 		}
 	}
 	const sf::Texture* ResourceSystem::GetTextureMapElementShared(const std::string& name, int elementIndex) const
@@ -126,11 +126,7 @@ namespace XYZEngine
 		}
 
 		auto soundBuffer = new sf::SoundBuffer();
-		if (!soundBuffer->loadFromFile(sourcePath))
-		{
-			delete soundBuffer;
-			return false;
-		}
+		CheckResourceLoad(soundBuffer->loadFromFile(sourcePath), sourcePath);
 
 		auto sound = new sf::Sound();
 		sound->setBuffer(*soundBuffer);
@@ -194,11 +190,7 @@ namespace XYZEngine
 		}
 
 		auto newMusic = new sf::Music();
-		if (!newMusic->openFromFile(sourcePath))
-		{
-			delete newMusic;
-			return false;
-		}
+		CheckResourceLoad(newMusic->openFromFile(sourcePath), sourcePath);
 
 		newMusic->setLoop(loop);
 		music.emplace(name, newMusic);

@@ -1,5 +1,6 @@
 #include "GameObject.h"
 #include "Sprite.h"
+#include "ResourceLoading.h"
 #include <assert.h>
 
 
@@ -8,7 +9,7 @@ namespace XYZRoguelike
 	GameObject::GameObject(const std::string& texturePath, const sf::Vector2f& position, float width, float height):
 		startPosition(position)
 	{
-		assert(texture.loadFromFile(texturePath));
+		XYZEngine::CheckResourceLoad(texture.loadFromFile(texturePath), texturePath);
 
 		InitSprite(sprite, width, height, texture);
 		sprite.setPosition(position);

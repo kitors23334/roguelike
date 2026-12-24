@@ -19,6 +19,7 @@ namespace XYZEngine
 		GameObject* CreateGameObject();
 		GameObject* CreateGameObject(std::string name);
 		GameObject* FindGameObjectByName(const std::string& name) const;
+		std::vector<GameObject*> FindGameObjectsByName(const std::string& name) const;
 		void DestroyGameObject(GameObject* gameObject);
 		void Clear();
 

@@ -22,17 +22,21 @@ namespace XYZEngine
 
 	void SpriteRendererComponent::Update(float deltaTime)
 	{
-
+		SyncTransform();
+	}
+	void SpriteRendererComponent::SyncTransform()
+	{
+		if (!sprite) return;
+		sprite->setPosition(Convert<sf::Vector2f, Vector2Df>(transform->GetWorldPosition()));
+		sprite->setRotation(transform->GetWorldRotation());
+		auto transformScale = Convert<sf::Vector2f, Vector2Df>(transform->GetWorldScale());
+		sprite->setScale({ scale.x * transformScale.x, scale.y * transformScale.y });
 	}
 	void SpriteRendererComponent::Render()
 	{
 		if (sprite != nullptr)
 		{
-			sprite->setPosition(Convert<sf::Vector2f, Vector2Df>(transform->GetWorldPosition()));
-			sprite->setRotation(transform->GetWorldRotation());
-
-			auto transformScale = Convert<sf::Vector2f, Vector2Df>(transform->GetWorldScale());
-			sprite->setScale({ scale.x * transformScale.x, scale.y * transformScale.y });
+			SyncTransform();
 			RenderSystem::Instance()->Render(*sprite);
 		}
 	}

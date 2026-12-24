@@ -3,6 +3,7 @@
 #include "Text.h"
 #include "Game.h"
 #include "GameSettings.h"
+#include "ResourceLoading.h"
 #include <assert.h>
 #include <sstream>
 
@@ -10,7 +11,8 @@ namespace XYZRoguelike
 {
 	void GameStateRecordsData::Init()
 	{
-		assert(font.loadFromFile(SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
+		const auto fontPath = SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf";
+		XYZEngine::CheckResourceLoad(font.loadFromFile(fontPath), fontPath);
 
 		titleText.setString("RECORDS");
 		titleText.setFont(font);

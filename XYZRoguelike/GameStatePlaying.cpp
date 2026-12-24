@@ -5,6 +5,7 @@
 #include "Text.h"
 #include "ThreeHitBlock.h"
 #include "randomizer.h"
+#include "ResourceLoading.h"
 
 #include <assert.h>
 #include <sstream>
@@ -14,8 +15,10 @@ namespace XYZRoguelike
 	void GameStatePlayingData::Init()
 	{	
 		// Init game resources (terminate if error)
-		assert(font.loadFromFile(SETTINGS.FONTS_PATH + "Roboto-Regular.ttf"));
-		assert(gameOverSoundBuffer.loadFromFile(SETTINGS.SOUNDS_PATH + "Death.wav"));
+		const auto fontPath = SETTINGS.FONTS_PATH + "Roboto-Regular.ttf";
+		const auto soundPath = SETTINGS.SOUNDS_PATH + "Death.wav";
+		XYZEngine::CheckResourceLoad(font.loadFromFile(fontPath), fontPath);
+		XYZEngine::CheckResourceLoad(gameOverSoundBuffer.loadFromFile(soundPath), soundPath);
 
 		//factoriesInit
 		factories.emplace(BlockType::Simple, std::make_unique<SimpleBlockFactory>());

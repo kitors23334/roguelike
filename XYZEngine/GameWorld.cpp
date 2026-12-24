@@ -34,9 +34,9 @@ namespace XYZEngine
 	}
 	void GameWorld::LateUpdate()
 	{
-		for (int i = markedToDestroyGameObjects.size() - 1; i >= 0; i--)
+		while (!markedToDestroyGameObjects.empty())
 		{
-			DestroyGameObjectImmediate(markedToDestroyGameObjects[i]);
+			DestroyGameObjectImmediate(markedToDestroyGameObjects.back());
 		}
 	}
 
@@ -60,23 +60,33 @@ namespace XYZEngine
 		});
 		return gameObject == gameObjects.end() ? nullptr : *gameObject;
 	}
+	std::vector<GameObject*> GameWorld::FindGameObjectsByName(const std::string& name) const
+	{
+		std::vector<GameObject*> result;
+		for (auto object : gameObjects)
+		{
+			if (object && object->GetName() == name) result.push_back(object);
+		}
+		return result;
+	}
 	void GameWorld::DestroyGameObject(GameObject* gameObject)
 	{
-		markedToDestroyGameObjects.push_back(gameObject);
+		if (gameObject && std::find(gameObjects.begin(), gameObjects.end(), gameObject) != gameObjects.end() &&
+			std::find(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(), gameObject) == markedToDestroyGameObjects.end())
+		{
+			markedToDestroyGameObjects.push_back(gameObject);
+		}
 	}
 	void GameWorld::Clear()
 	{
-		for (int i = gameObjects.size() - 1; i >= 0; i--)
+		while (!gameObjects.empty())
 		{
-			if (gameObjects[i] == nullptr)
+			auto root = std::find_if(gameObjects.begin(), gameObjects.end(), [](GameObject* object)
 			{
-				continue;
-			}
-
-			if (gameObjects[i]->GetComponent<TransformComponent>()->GetParent() == nullptr)
-			{
-				DestroyGameObjectImmediate(gameObjects[i]);
-			}
+				return object && object->GetComponent<TransformComponent>()->GetParent() == nullptr;
+			});
+			if (root == gameObjects.end()) break;
+			DestroyGameObjectImmediate(*root);
 		}
 
 		fixedCounter = 0.f;

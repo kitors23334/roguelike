@@ -1,13 +1,15 @@
 #include "GameStateMainMenu.h"
 #include "Application.h"
 #include "Game.h"
+#include "ResourceLoading.h"
 #include <assert.h>
 
 namespace XYZRoguelike
 {
 	void GameStateMainMenuData::Init()
 	{
-		assert(font.loadFromFile(SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
+		const auto fontPath = SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf";
+		XYZEngine::CheckResourceLoad(font.loadFromFile(fontPath), fontPath);
 
 		MenuItem startGame;
 		startGame.text.setString("Start Game");

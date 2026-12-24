@@ -1,13 +1,15 @@
 #include "GameStatePauseMenu.h"
 #include "Application.h"
 #include "Game.h"
+#include "ResourceLoading.h"
 #include <assert.h>
 
 namespace XYZRoguelike
 {
 	void GameStatePauseMenuData::Init()
 	{
-		assert(font.loadFromFile(SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
+		const auto fontPath = SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf";
+		XYZEngine::CheckResourceLoad(font.loadFromFile(fontPath), fontPath);
 
 		background.setFillColor(sf::Color(0, 0, 0, 128)); // Semi-transparent black
 

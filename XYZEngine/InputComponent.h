@@ -18,5 +18,9 @@ namespace XYZEngine
 	private:
 		float horizontalAxis = 0.f;
 		float verticalAxis = 0.f;
+		bool wasWPressed = false;
+		bool wasSPressed = false;
+		bool wasDPressed = false;
+		bool wasAPressed = false;
 	};
 }

@@ -2,6 +2,7 @@
 #include "Application.h"
 #include "Game.h"
 #include "Text.h"
+#include "ResourceLoading.h"
 #include <assert.h>
 #include <sstream>
 
@@ -9,7 +10,8 @@ namespace XYZRoguelike
 {
 	void GameStateGameOverData::Init()
 	{
-		assert(font.loadFromFile(SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
+		const auto fontPath = SETTINGS.RESOURCES_PATH + "Fonts/Roboto-Regular.ttf";
+		XYZEngine::CheckResourceLoad(font.loadFromFile(fontPath), fontPath);
 
 		timeSinceGameOver = 0.f;
 

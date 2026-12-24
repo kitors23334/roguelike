@@ -1,6 +1,7 @@
 #include "PlayerSearchComponent.h"
 #include "GameWorld.h"
 #include "TransformComponent.h"
+#include "HealthComponent.h"
 #include <Vector.h>
 
 namespace XYZRoguelike
@@ -17,6 +18,13 @@ namespace XYZRoguelike
 		{
 			return;
 		}
+		auto ownHealth = gameObject->GetComponent<XYZEngine::HealthComponent>();
+		auto playerHealth = player->GetComponent<XYZEngine::HealthComponent>();
+		if (!ownHealth || !ownHealth->IsAlive() || !playerHealth || !playerHealth->IsAlive())
+		{
+			player = nullptr;
+			return;
+		}
 
 		const auto enemyPosition = gameObject->GetComponent<XYZEngine::TransformComponent>()->GetWorldPosition();
 		const auto playerPosition = player->GetComponent<XYZEngine::TransformComponent>()->GetWorldPosition();
@@ -27,10 +35,11 @@ namespace XYZRoguelike
 			return;
 		}
 
-		if (distance > 0.f && deltaTime > 0.f && moveSpeed > 0.f)
+		if (distance > stoppingDistance && deltaTime > 0.f && moveSpeed > 0.f)
 		{
 			const float requestedStep = moveSpeed * deltaTime;
-			const float step = requestedStep < distance ? requestedStep : distance;
+			const float available = distance - stoppingDistance;
+			const float step = requestedStep < available ? requestedStep : available;
 			const auto direction = (playerPosition - enemyPosition) * (step / distance);
 			gameObject->GetComponent<XYZEngine::TransformComponent>()->MoveBy(direction);
 		}
@@ -54,4 +63,5 @@ namespace XYZRoguelike
 	float PlayerSearchComponent::GetSearchRadius() const { return searchRadius; }
 	void PlayerSearchComponent::SetMoveSpeed(float speed) { moveSpeed = speed > 0.f ? speed : 0.f; }
 	float PlayerSearchComponent::GetMoveSpeed() const { return moveSpeed; }
+	void PlayerSearchComponent::SetStoppingDistance(float distance) { stoppingDistance = distance > 0.f ? distance : 0.f; }
 }
